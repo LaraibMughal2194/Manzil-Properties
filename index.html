@@ -12,6 +12,10 @@
       font-family: Arial, sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: #f9f9f9;
       color: #222;
@@ -27,6 +31,10 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
     .logo {
@@ -57,6 +65,7 @@
       text-decoration: none;
       font-size: 0.85rem;
       display: inline-block;
+      transition: 0.2s ease;
     }
 
     .btn-outline:hover {
@@ -115,7 +124,13 @@
       color: #2f3542;
     }
 
-    /* Cards Grid (Projects / Services / Team) */
+    .section-title p {
+      color: #555;
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+
+    /* Cards Grid (Projects / Services / Team / Reviews) */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -132,6 +147,143 @@
     .card h3 {
       margin-bottom: 10px;
       color: #2f3542;
+    }
+
+    /* Google Reviews Section */
+    .reviews-section {
+      background-color: #eef0f4;
+    }
+
+    .rating-summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+
+    .stars {
+      color: #f4b400;
+      letter-spacing: 1px;
+      font-size: 1rem;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .reviewer-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #4f5467;
+      color: #fff;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .reviewer-name {
+      font-weight: bold;
+      color: #2f3542;
+      font-size: 0.95rem;
+    }
+
+    .review-date {
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    .google-badge {
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: #4f5467;
+      background: #eef0f4;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .review-text {
+      color: #444;
+      font-size: 0.93rem;
+      margin-top: 10px;
+    }
+
+    /* FAQ Accordion Section */
+    .faq-container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: #fff;
+      border: none;
+      padding: 18px 22px;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #2f3542;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-question:hover {
+      background-color: #f4f6f9;
+    }
+
+    .faq-icon {
+      font-size: 1.3rem;
+      font-weight: normal;
+      color: #4f5467;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 22px;
+      color: #444;
+      font-size: 0.95rem;
+      border-top: 1px solid transparent;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      padding: 16px 22px 20px;
+      border-top-color: #eceff3;
     }
 
     /* Contact Form */
@@ -163,6 +315,10 @@
       font-size: 1rem;
     }
 
+    .contact-form button:hover {
+      background-color: #2f3542;
+    }
+
     /* Footer */
     footer {
       background-color: #2f3542;
@@ -182,6 +338,8 @@
       <a href="#home">Home</a>
       <a href="#projects">Projects</a>
       <a href="#team">Team</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
     <a href="#contact" class="btn-outline">ENQUIRE NOW</a>
@@ -194,7 +352,7 @@
     <p>With 10+ years of industry experience, we connect local buyers and overseas Pakistanis with residential and commercial property opportunities across leading housing societies in Islamabad.</p>
     <div class="hero-buttons">
       <a href="#projects" class="btn-outline">EXPLORE OUR DEVELOPMENTS</a>
-      <a href="#services" class="btn-outline">EXPLORE OUR SERVICES</a>
+      <a href="#faq" class="btn-outline">VIEW FAQS</a>
     </div>
   </section>
 
@@ -240,6 +398,116 @@
     </div>
   </section>
 
+  <!-- Google Reviews Section -->
+  <section id="reviews" class="reviews-section">
+    <div class="section-title">
+      <h2>Google Reviews</h2>
+      <p>Feedback from local buyers and overseas investors</p>
+      <div class="rating-summary">
+        <span class="stars">★★★★★</span>
+        <strong>4.9 / 5</strong>
+        <span>based on Google Reviews</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="review-header">
+          <div class="reviewer-meta">
+            <div class="avatar">AK</div>
+            <div>
+              <div class="reviewer-name">Adeel Khan</div>
+              <div class="review-date">2 weeks ago</div>
+            </div>
+          </div>
+          <span class="google-badge">Google</span>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Clear guidance on payment plans and file verification for Park View City. The team responded quickly and kept everything transparent.</p>
+      </article>
+
+      <article class="card">
+        <div class="review-header">
+          <div class="reviewer-meta">
+            <div class="avatar">SR</div>
+            <div>
+              <div class="reviewer-name">Sana Raza</div>
+              <div class="review-date">1 month ago</div>
+            </div>
+          </div>
+          <span class="google-badge">Google</span>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Very helpful for overseas buyers. They walked us through installment schedules and documentation without any hidden charges.</p>
+      </article>
+
+      <article class="card">
+        <div class="review-header">
+          <div class="reviewer-meta">
+            <div class="avatar">FM</div>
+            <div>
+              <div class="reviewer-name">Faisal Mahmood</div>
+              <div class="review-date">2 months ago</div>
+            </div>
+          </div>
+          <span class="google-badge">Google</span>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Visited their Blue Area office for Faisal Town Phase 2 details. Professional staff and realistic market advice.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion Section -->
+  <section id="faq">
+    <div class="section-title">
+      <h2>Frequently Asked Questions</h2>
+      <p>Quick answers about bookings, NOCs, and overseas investments</p>
+    </div>
+
+    <div class="faq-container">
+      <div class="faq-item active">
+        <button class="faq-question" type="button" aria-expanded="true">
+          <span>How can overseas Pakistanis book a plot or file?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          You can submit an inquiry through the contact form or schedule a video consultation with our sales desk. We share official booking forms, payment schedules, and bank transfer details directly.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>Do you help verify NOC status and installment plans?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Yes. Before finalizing any deal, we walk you through current approval statuses, block-level development updates, and down-payment/installment structures.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>Where is your office located for in-person visits?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Our office is located at Chenab Center, Jinnah Avenue, G-7/2 Blue Area, Islamabad.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>Can you assist with both residential and commercial options?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Yes, we cover residential plots, commercial plots, and installment-based inventory across our partner housing societies.
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact Form -->
   <section id="contact">
     <div class="section-title">
@@ -259,6 +527,30 @@
   <footer>
     <p>&copy; 2026 Nexus Ideas. Chenab Center, Jinnah Ave, G-7/2 Blue Area, Islamabad.</p>
   </footer>
+
+  <script>
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach((item) => {
+      const button = item.querySelector('.faq-question');
+
+      button.addEventListener('click', () => {
+        const isOpen = item.classList.contains('active');
+
+        // Close other items for single-open accordion behavior
+        faqItems.forEach((other) => {
+          other.classList.remove('active');
+          const otherBtn = other.querySelector('.faq-question');
+          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        });
+
+        if (!isOpen) {
+          item.classList.add('active');
+          button.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>
