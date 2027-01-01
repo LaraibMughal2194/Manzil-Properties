@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus Ideas | Real Estate Marketing & Sales</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f9f9f9;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: #4f5467;
+      color: #fff;
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #f4c430;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 12px;
+      font-size: 0.9rem;
+    }
+
+    nav a:hover {
+      color: #f4c430;
+    }
+
+    .btn-outline {
+      border: 1px solid #fff;
+      color: #fff;
+      padding: 10px 18px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background-color: #f4c430;
+      border-color: #f4c430;
+      color: #222;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(30, 35, 50, 0.65), rgba(30, 35, 50, 0.65)),
+                  url('hero-bg.jpg') center/cover no-repeat;
+      color: #fff;
+      padding: 100px 6%;
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero h3 {
+      font-weight: normal;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      max-width: 700px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin-bottom: 30px;
+      font-size: 1rem;
+    }
+
+    .hero-buttons a {
+      margin-right: 12px;
+      margin-bottom: 10px;
+    }
+
+    /* General Sections */
+    section {
+      padding: 60px 6%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      color: #2f3542;
+    }
+
+    /* Cards Grid (Projects / Services / Team) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #2f3542;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .contact-form button {
+      background-color: #4f5467;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #2f3542;
+      color: #ddd;
+      text-align: center;
+      padding: 30px 6%;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo"><span>NEXUS</span> IDEAS</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn-outline">ENQUIRE NOW</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <h3>SECP-Incorporated Real Estate Company</h3>
+    <h1>Best Real Estate Marketing and Sales Company in Islamabad</h1>
+    <p>With 10+ years of industry experience, we connect local buyers and overseas Pakistanis with residential and commercial property opportunities across leading housing societies in Islamabad.</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn-outline">EXPLORE OUR DEVELOPMENTS</a>
+      <a href="#services" class="btn-outline">EXPLORE OUR SERVICES</a>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="section-title">
+      <h2>Projects We Deal In</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Park View City Islamabad</h3>
+        <p>Official Platinum Sales Partner. Explore payment plans, NOC status, and latest updates.</p>
+      </div>
+      <div class="card">
+        <h3>Faisal Town Phase 2</h3>
+        <p>Explore plot prices, payment plans, block details, and latest development updates.</p>
+      </div>
+      <div class="card">
+        <h3>Blue World City Islamabad</h3>
+        <p>Master-planned community with residential and commercial plot opportunities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team" style="background-color: #eef0f4;">
+    <div class="section-title">
+      <h2>Meet the Management</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Rizwan Sajjad</h3>
+        <p>CEO & Founder</p>
+      </div>
+      <div class="card">
+        <h3>Mateen Ahmad Satti</h3>
+        <p>Managing Director</p>
+      </div>
+      <div class="card">
+        <h3>Humayun Sajjad</h3>
+        <p>Executive Director</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section id="contact">
+    <div class="section-title">
+      <h2>Send us Queries!</h2>
+    </div>
+    <form class="contact-form">
+      <input type="text" placeholder="First Name" required>
+      <input type="text" placeholder="Last Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <input type="tel" placeholder="Phone Number">
+      <textarea rows="4" placeholder="Your Message"></textarea>
+      <button type="submit">SEND</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Nexus Ideas. Chenab Center, Jinnah Ave, G-7/2 Blue Area, Islamabad.</p>
+  </footer>
+
+</body>
+</html>
